@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARS JARVIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#07080d;--ember:#ff5a2c;--gold:#ffb347;--ice:#4de3ff;--ok:#5dffb0;--txt:#e8ecf4;--dim:#8a93a8;--glass:rgba(255,255,255,.045);--edge:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 78% -10%,rgba(255,90,44,.18),transparent 60%),radial-gradient(900px 600px at 0 100%,rgba(77,227,255,.12),transparent 60%),var(--bg);color:var(--txt);font:500 16px/1.4 Rajdhani,system-ui,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);pointer-events:none}
+body::after{content:"";position:fixed;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,rgba(77,227,255,.06),transparent);animation:scan 7s linear infinite;pointer-events:none}
+@keyframes scan{to{transform:translateY(calc(100vh + 240px))}}
+h1,h2,h3,.o{font-family:Orbitron,Rajdhani,sans-serif;letter-spacing:.08em}
+#app{position:relative;display:grid;grid-template-columns:92px 1fr;height:100%}
+nav{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-right:1px solid var(--edge);background:rgba(8,9,14,.6);backdrop-filter:blur(18px)}
+.logo{font-family:Orbitron;font-weight:700;color:var(--ember);font-size:13px;margin-bottom:14px;text-align:center;line-height:1.2;text-shadow:0 0 14px var(--ember)}
+nav button{width:68px;padding:10px 0;border-radius:14px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer;font:600 12px Rajdhani;display:grid;gap:4px;justify-items:center;transition:.2s}
+nav button i{font-style:normal;font-size:22px}
+nav button:hover{color:var(--txt);background:var(--glass)}
+nav button.on{color:var(--gold);border-color:rgba(255,179,71,.4);background:rgba(255,179,71,.08);box-shadow:0 0 22px rgba(255,179,71,.15)}
+.sp{flex:1}
+main{overflow:auto;padding:24px clamp(16px,3vw,40px) 40px}
+section{display:none;max-width:1100px;margin:auto}
+section.on{display:block}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:clamp(18px,2.4vw,26px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);font-size:14px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.g{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.r{background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:20px;backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.35);position:relative}
+.glass::before,.glass::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--ember);opacity:.7}
+.glass::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:20px 0 0 0}
+.glass::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 20px 0}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:1.1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+h3{font-size:13px;color:var(--gold);margin-bottom:14px}
+.stat{font-family:Orbitron;font-size:34px;color:var(--ice);text-shadow:0 0 20px rgba(77,227,255,.5)}
+.stat small{display:block;font:500 14px Rajdhani;color:var(--dim);letter-spacing:0;text-shadow:none}
+/* core */
+.core{display:grid;place-items:center;padding:30px 0 10px}
+.orb{position:relative;width:min(300px,70vw);aspect-ratio:1;display:grid;place-items:center;cursor:pointer;border:0;background:none}
+.ring{position:absolute;border-radius:50%;border:2px solid transparent}
+.r1{inset:0;border-top-color:var(--ember);border-bottom-color:var(--ember);animation:spin 9s linear infinite;filter:drop-shadow(0 0 8px var(--ember))}
+.r2{inset:14%;border:2px dashed rgba(77,227,255,.55);animation:spin 14s linear infinite reverse}
+.r3{inset:26%;border-left-color:var(--gold);border-right-color:var(--gold);animation:spin 5s linear infinite}
+.r4{inset:5%;border:1px solid var(--edge)}
+.heart{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--ice) 25%,rgba(77,227,255,.2) 60%,transparent 72%);animation:beat 3s ease-in-out infinite;box-shadow:0 0 60px rgba(77,227,255,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.12);opacity:.85}}
+body[data-s=listen] .heart{background:radial-gradient(circle,#fff 0,var(--ok) 25%,rgba(93,255,176,.2) 60%,transparent 72%);box-shadow:0 0 80px rgba(93,255,176,.7);animation-duration:1s}
+body[data-s=armed] .heart,body[data-s=speak] .heart{background:radial-gradient(circle,#fff 0,var(--ember) 25%,rgba(255,90,44,.2) 60%,transparent 72%);box-shadow:0 0 90px rgba(255,90,44,.8);animation-duration:.5s}
+body[data-s=speak] .r1,body[data-s=armed] .r1{animation-duration:2s}
+.orbl{margin-top:14px;text-align:center;color:var(--dim)}
+.orbl b{display:block;font-family:Orbitron;font-size:15px;color:var(--txt);letter-spacing:.2em}
+/* forms */
+input,textarea,select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--edge);color:var(--txt);border-radius:12px;padding:11px 14px;font:500 16px Rajdhani;outline:0;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(77,227,255,.15)}
+textarea{resize:vertical;min-height:90px}
+.btn{border:1px solid rgba(255,90,44,.55);background:rgba(255,90,44,.12);color:var(--txt);padding:10px 18px;border-radius:12px;cursor:pointer;font:600 15px Rajdhani;transition:.2s;white-space:nowrap}
+.btn:hover{background:rgba(255,90,44,.3);box-shadow:0 0 20px rgba(255,90,44,.3)}
+.btn.ice{border-color:rgba(77,227,255,.5);background:rgba(77,227,255,.1)}.btn.ice:hover{background:rgba(77,227,255,.25);box-shadow:0 0 20px rgba(77,227,255,.3)}
+.btn.on{background:var(--ember);color:#000}
+.btn.sm{padding:5px 11px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>input{flex:1;min-width:140px}
+.stack{display:grid;gap:12px}
+.item{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-left:3px solid var(--ice)}
+.item .n{color:var(--gold);font-family:Orbitron;font-size:12px;min-width:26px}
+.item .b{flex:1;white-space:pre-wrap;word-break:break-word}
+.item .m{color:var(--dim);font-size:13px}
+.item.done .b{text-decoration:line-through;opacity:.45}
+.p-high{border-left-color:var(--ember)}.p-medium{border-left-color:var(--gold)}.p-low{border-left-color:var(--ok)}
+.empty{color:var(--dim);padding:18px;text-align:center;border:1px dashed var(--edge);border-radius:14px}
+.log{max-height:300px;overflow:auto;display:grid;gap:8px;font-size:15px}
+.log div{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.28)}
+.log .u{border-left:3px solid var(--ice)}.log .j{border-left:3px solid var(--ember)}
+.log small{color:var(--dim);margin-right:8px}
+pre{background:rgba(0,0,0,.4);padding:14px;border-radius:12px;overflow:auto;max-height:340px;font:13px/1.5 ui-monospace,monospace;color:var(--ice)}
+.mic{width:120px;height:120px;border-radius:50%;font-size:40px;border:2px solid var(--ember);background:rgba(255,90,44,.1);color:var(--txt);cursor:pointer;user-select:none;touch-action:none;transition:.2s}
+.mic.hold{background:var(--ember);box-shadow:0 0 60px var(--ember);transform:scale(1.08)}
+label{display:block;color:var(--dim);font-size:14px;margin:12px 0 6px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);opacity:0;background:rgba(10,12,18,.92);border:1px solid var(--ice);padding:10px 18px;border-radius:12px;transition:.3s;z-index:9;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+@media(max-width:820px){
+#app{grid-template-columns:1fr;grid-template-rows:1fr 66px}
+nav{order:2;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--edge);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));height:auto}
+.logo,.sp{display:none}nav button{width:auto;flex:1;padding:6px 0}nav button i{font-size:19px}
+main{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.g2,.g3{grid-template-columns:1fr}.g3{grid-template-columns:repeat(3,1fr)}.stat{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-s="idle">
+<div id="app">
+<nav aria-label="Sections">
+ <div class="logo">MARS<br>JARVIS</div>
+ <button data-go="home" class="on"><i>◉</i>Home</button>
+ <button data-go="notes"><i>✎</i>Notes</button>
+ <button data-go="tasks"><i>☑</i>Tasks</button>
+ <button data-go="voice"><i>🎙</i>Voice</button>
+ <button data-go="memory"><i>⛁</i>Memory</button>
+ <div class="sp"></div>
+ <button data-go="settings"><i>⚙</i>Settings</button>
+</nav>
+<main>
+
+<section id="home" class="on">
+ <header class="top"><h1>Good to see you<span id="who"></span></h1>
+ <span class="pill"><span class="dot" id="cdot"></span><span id="cstat">Drive not connected</span></span></header>
+ <div class="grid g2">
+  <div class="glass core">
+   <button class="orb" id="orb" aria-label="Toggle listening"><span class="ring r4"></span><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="heart"></span></button>
+   <div class="orbl"><b id="state">STANDBY</b><span id="hint">Tap the core or say “Jarvis”</span></div>
+  </div>
+  <div class="stack">
+   <div class="grid g3">
+    <div class="glass"><div class="stat" id="sN">0<small>Notes</small></div></div>
+    <div class="glass"><div class="stat" id="sT">0<small>Open tasks</small></div></div>
+    <div class="glass"><div class="stat" id="sH">0<small>High priority</small></div></div>
+   </div>
+   <div class="glass"><h3>COMMAND LINE</h3>
+    <form class="row" id="cmdf"><input id="cmd" placeholder="Jarvis, add note blockchain idea" autocomplete="off"><button class="btn">Run</button></form>
+    <div class="log" id="hlog" style="margin-top:14px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="notes">
+ <header class="top"><h1>NOTES</h1><input id="nq" placeholder="Search notes…" style="max-width:280px"></header>
+ <div class="glass stack"><h3 id="nft">NEW NOTE</h3>
+  <textarea id="nt" placeholder="Write a note…"></textarea>
+  <div class="row"><button class="btn" id="nsave">Save note</button><button class="btn ice sm" id="ncancel" hidden>Cancel edit</button></div></div>
+ <div class="stack" id="nlist" style="margin-top:18px"></div>
+</section>
+
+<section id="tasks">
+ <header class="top"><h1>TASKS</h1></header>
+ <div class="glass"><form class="row" id="tf"><input id="tt" placeholder="Add a task…" autocomplete="off">
+  <select id="tp" style="width:auto"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+  <button class="btn">Add task</button></form></div>
+ <div class="stack" id="tlist" style="margin-top:18px"></div>
+</section>
+
+<section id="voice">
+ <header class="top"><h1>VOICE CONSOLE</h1><span class="pill"><span class="dot" id="vdot"></span><span id="vstat">Mic off</span></span></header>
+ <div class="grid g2">
+  <div class="glass stack" style="justify-items:center;text-align:center">
+   <button class="mic" id="ptt" aria-label="Hold to talk">🎙</button>
+   <span style="color:var(--dim)">Hold to talk</span>
+   <div class="row" style="justify-content:center">
+    <button class="btn" id="listen">Start listening</button>
+    <button class="btn ice" id="mute">Mute voice</button>
+   </div>
+   <div id="live" style="color:var(--gold);min-height:24px"></div>
+  </div>
+  <div class="glass"><h3>COMMAND HISTORY</h3><div class="log" id="vlog"></div>
+   <p style="color:var(--dim);font-size:14px;margin-top:14px">Try: “Jarvis, add note…”, “show notes”, “delete note 2”, “search notes for…”, “add high priority task…”, “complete task 1”, “delete task 1”, “set priority low for task 2”.</p></div>
+ </div>
+</section>
+
+<section id="memory">
+ <header class="top"><h1>MEMORY</h1>
+  <div class="row"><button class="btn ice sm" id="mload">Reload from Drive</button><button class="btn sm" id="msave">Save now</button></div></header>
+ <div class="grid g3" id="mstats"></div>
+ <div class="glass" style="margin-top:18px"><h3>JARVIS-DATA.JSON</h3><pre id="mjson"></pre></div>
+</section>
+
+<section id="settings">
+ <header class="top"><h1>SETTINGS</h1></header>
+ <div class="grid g2">
+  <div class="glass"><h3>GOOGLE DRIVE</h3>
+   <p style="color:var(--dim);font-size:14px">All data lives in <b>jarvis-data.json</b> in your Drive. Create an OAuth Web Client ID in Google Cloud Console, enable the Drive API, and add this page’s origin as an authorized JavaScript origin.</p>
+   <label for="cid">OAuth Client ID</label><input id="cid" placeholder="123456-abc.apps.googleusercontent.com">
+   <div class="row" style="margin-top:14px"><button class="btn" id="signin">Sign in with Google</button><button class="btn ice" id="signout">Disconnect</button></div></div>
+  <div class="glass"><h3>VOICE</h3>
+   <label for="wake">Wake word</label><input id="wake" value="jarvis">
+   <label for="vsel">Voice</label><select id="vsel"></select>
+   <label for="rate">Speech rate</label><input type="range" id="rate" min=".7" max="1.4" step=".05" value="1">
+   <label for="auto" class="row"><input type="checkbox" id="auto" style="width:auto"> Resume listening on startup</label>
+   <div class="row" style="margin-top:14px"><button class="btn" id="vsave">Save settings</button><button class="btn ice" id="vtest">Test voice</button></div></div>
+ </div>
+</section>
+
+</main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const FILE='jarvis-data.json';
+let data={notes:[],tasks:[],research:[],settings:{wake:'jarvis',rate:1,voice:'',auto:false},conversations:[]};
+let token=null,fileId=null,tokClient=null,editing=null,dirty=false;
+
+/* ---------- UI ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id))}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function setState(s,label,hint){document.body.dataset.s=s;$('#state').textContent=label;if(hint)$('#hint').textContent=hint}
+function conn(ok,msg){$('#cdot').className='dot '+(ok?'g':'');$('#cstat').textContent=msg}
+
+/* ---------- Memory (Google Drive) ---------- */
+const DRV='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
+async function dfetch(url,opt={}){
+  const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token,...(opt.headers||{})}});
+  if(r.status===401){token=null;conn(false,'Session expired — sign in again');throw new Error('expired')}
+  if(!r.ok)throw new Error('Drive error '+r.status);return r;
+}
+async function loadMemory(){
+  if(!token)return toast('Sign in to load memory');
+  const q=encodeURIComponent(`name='${FILE}' and trashed=false`);
+  const l=await(await dfetch(`${DRV}?q=${q}&fields=files(id)&spaces=drive`)).json();
+  if(l.files.length){fileId=l.files[0].id;
+    const j=await(await dfetch(`${DRV}/${fileId}?alt=media`)).json();
+    data={notes:[],tasks:[],research:[],conversations:[],...j,settings:{...data.settings,...(j.settings||{})}};
+  }else{await saveMemory(true)}
+  renderAll();applySettings();conn(true,'Drive synced');
+}
+async function saveMemory(create){
+  dirty=true;renderAll();
+  if(!token)return;
+  const body=JSON.stringify(data,null,2);
+  try{
+    if(!fileId||create){
+      const b='mj'+uid(),meta=JSON.stringify({name:FILE,mimeType:'application/json'});
+      const r=await dfetch(`${UP}?uploadType=multipart&fields=id`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},
+        body:`--${b}\r\nContent-Type: application/json\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`});
+      fileId=(await r.json()).id;
+    }else await dfetch(`${UP}/${fileId}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+    dirty=false;conn(true,'Drive synced');
+  }catch(e){conn(false,'Save failed — '+e.message)}
+}
+function editMemory(col,id,patch){const i=data[col].find(x=>x.id===id);if(i){Object.assign(i,patch,{updated:Date.now()});saveMemory()}return i}
+function deleteMemory(col,id){data[col]=data[col].filter(x=>x.id!==id);saveMemory()}
+
+/* ---------- Auth ---------- */
+function initAuth(){
+  const cid=localStorage.getItem('mj_cid')||'';$('#cid').value=cid;
+  if(!cid||!window.google?.accounts)return;
+  tokClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.profile',
+    callback:async r=>{if(r.error)return toast('Sign-in failed');token=r.access_token;conn(true,'Connecting…');
+      try{const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+token}})).json();$('#who').textContent=u.given_name?', '+u.given_name:''}catch{}
+      try{const pending=JSON.parse(JSON.stringify(data));await loadMemory();if(dirty&&!fileId)data=pending}catch(e){conn(false,e.message)}
+      say('Drive connected. Memory online.')}});
+}
+$('#signin').onclick=()=>{const v=$('#cid').value.trim();if(!v)return toast('Paste your OAuth Client ID first');localStorage.setItem('mj_cid',v);
+  if(!window.google?.accounts)return toast('Google script not loaded yet');initAuth();tokClient.requestAccessToken({prompt:token?'':'consent'})};
+$('#signout').onclick=()=>{if(token)google.accounts.oauth2.revoke(token);token=null;fileId=null;conn(false,'Drive not connected');toast('Disconnected')};
+$('#mload').onclick=()=>loadMemory().catch(e=>toast(e.message));
+$('#msave').onclick=()=>token?saveMemory().then(()=>toast('Saved to Drive')):toast('Sign in first');
+
+/* ---------- Notes ---------- */
+const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+function addNote(text){const n={id:uid(),text,created:Date.now()};data.notes.unshift(n);saveMemory();return n}
+function renderNotes(){
+  const q=$('#nq').value.toLowerCase(),L=data.notes.map((n,i)=>({n,i})).filter(x=>x.n.text.toLowerCase().includes(q));
+  $('#nlist').innerHTML=L.length?L.map(({n,i})=>`<div class="item"><span class="n">#${i+1}</span><div class="b">${esc(n.text)}<div class="m">${fmt(n.updated||n.created)}</div></div>
+   <div class="row"><button class="btn ice sm" data-e="${n.id}">Edit</button><button class="btn sm" data-d="${n.id}">Delete</button></div></div>`).join(''):`<div class="empty">${q?'No notes match your search.':'No notes yet. Write one above or say “Jarvis, add note…”'}</div>`;
+  $$('#nlist [data-e]').forEach(b=>b.onclick=()=>{editing=b.dataset.e;$('#nt').value=data.notes.find(x=>x.id===editing).text;$('#nft').textContent='EDIT NOTE';$('#ncancel').hidden=false;$('#nt').focus()});
+  $$('#nlist [data-d]').forEach(b=>b.onclick=()=>deleteMemory('notes',b.dataset.d));
+}
+function endEdit(){editing=null;$('#nt').value='';$('#nft').textContent='NEW NOTE';$('#ncancel').hidden=true}
+$('#nsave').onclick=()=>{const t=$('#nt').value.trim();if(!t)return;editing?editMemory('notes',editing,{text:t}):addNote(t);endEdit()};
+$('#ncancel').onclick=endEdit;$('#nq').oninput=renderNotes;
+
+/* ---------- Tasks ---------- */
+const PR={high:0,medium:1,low:2};
+function addTask(text,priority='medium'){const t={id:uid(),text,priority,done:false,created:Date.now()};data.tasks.push(t);saveMemory();return t}
+const sorted=()=>[...data.tasks].sort((a,b)=>a.done-b.done||PR[a.priority]-PR[b.priority]||a.created-b.created);
+function renderTasks(){
+  const L=sorted();
+  $('#tlist').innerHTML=L.length?L.map((t,i)=>`<div class="item p-${t.priority} ${t.done?'done':''}"><span class="n">#${i+1}</span><div class="b">${esc(t.text)}<div class="m">${t.priority} priority</div></div>
+   <div class="row"><button class="btn ice sm" data-p="${t.id}">Priority</button><button class="btn sm" data-c="${t.id}">${t.done?'Reopen':'Complete'}</button><button class="btn sm" data-d="${t.id}">Delete</button></div></div>`).join(''):'<div class="empty">No tasks. Add one above or say “Jarvis, add task…”</div>';
+  $$('#tlist [data-p]').forEach(b=>b.onclick=()=>{const t=data.tasks.find(x=>x.id===b.dataset.p);editMemory('tasks',t.id,{priority:['high','medium','low'][(PR[t.priority]+1)%3]})});
+  $$('#tlist [data-c]').forEach(b=>b.onclick=()=>{const t=data.tasks.find(x=>x.id===b.dataset.c);editMemory('tasks',t.id,{done:!t.done})});
+  $$('#tlist [data-d]').forEach(b=>b.onclick=()=>deleteMemory('tasks',b.dataset.d));
+}
+$('#tf').onsubmit=e=>{e.preventDefault();const v=$('#tt').value.trim();if(v){addTask(v,$('#tp').value);$('#tt').value=''}};
+
+/* ---------- Render ---------- */
+function renderAll(){
+  renderNotes();renderTasks();
+  const open=data.tasks.filter(t=>!t.done);
+  $('#sN').firstChild.nodeValue=data.notes.length;$('#sT').firstChild.nodeValue=open.length;$('#sH').firstChild.nodeValue=open.filter(t=>t.priority==='high').length;
+  $('#mstats').innerHTML=['notes','tasks','research','conversations'].slice(0,3).map(k=>`<div class="glass"><div class="stat">${data[k].length}<small>${k}</small></div></div>`).join('');
+  $('#mjson').textContent=JSON.stringify(data,null,2);
+  const logs=data.conversations.slice(-40).map(c=>`<div class="${c.role==='user'?'u':'j'}"><small>${new Date(c.t).toLocaleTimeString([],{timeStyle:'short'})}</small>${esc(c.text)}</div>`).join('')||'<div class="empty">No commands yet.</div>';
+  ['#hlog','#vlog'].forEach(s=>{const e=$(s);e.innerHTML=logs;e.scrollTop=e.scrollHeight});
+}
+
+/* ---------- Speech ---------- */
+const synth=window.speechSynthesis;let muted=false,speaking=false;
+function say(text){
+  data.conversations.push({t:Date.now(),role:'jarvis',text});data.conversations=data.conversations.slice(-100);saveMemory();
+  if(muted||!synth)return;synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.rate=+data.settings.rate||1;
+  const v=synth.getVoices().find(v=>v.name===data.settings.voice);if(v)u.voice=v;
+  u.onstart=()=>{speaking=true;setState('speak','SPEAKING')};u.onend=u.onerror=()=>{speaking=false;idleState()};
+  synth.speak(u);
+}
+function idleState(){listening?setState('listen','LISTENING','Say “'+data.settings.wake+'” then your command'):setState('idle','STANDBY','Tap the core or say “Jarvis”')}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec,listening=false,armed=false,armT,ptt=false,pttT;
+function buildRec(){
+  if(!SR)return;rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang='en-US';
+  rec.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript.trim();
+      if(!r.isFinal){$('#live').textContent=t;continue}
+      $('#live').textContent='';if(speaking||!t)continue;heard(t)}
+  };
+  rec.onend=()=>{rec.running=false;if(listening||ptt)try{rec.start();rec.running=true}catch{}};
+  rec.onerror=e=>{if(e.error==='not-allowed'){listening=false;sync();toast('Microphone permission denied')}};
+}
+function startRec(){if(!SR)return toast('Speech recognition needs Chrome, Edge or Safari');if(!rec)buildRec();if(!rec.running)try{rec.start();rec.running=true}catch{}}
+function sync(){
+  $('#listen').textContent=listening?'Stop listening':'Start listening';$('#listen').classList.toggle('on',listening);
+  $('#vdot').className='dot '+(listening?'g':'');$('#vstat').textContent=listening?'Listening for “'+data.settings.wake+'”':'Mic off';idleState();
+}
+function setListening(on){listening=on;if(on)startRec();else if(!ptt&&rec&&rec.running)rec.stop();sync()}
+$('#listen').onclick=()=>setListening(!listening);$('#orb').onclick=()=>setListening(!listening);
+$('#mute').onclick=()=>{muted=!muted;if(muted)synth.cancel();$('#mute').textContent=muted?'Unmute voice':'Mute voice';$('#mute').classList.toggle('on',muted)};
+const pb=$('#ptt');
+pb.onpointerdown=e=>{e.preventDefault();clearTimeout(pttT);ptt=true;pb.classList.add('hold');if(synth)synth.cancel();setState('listen','LISTENING','Speak your command');startRec()};
+const pend=()=>{if(!ptt)return;pb.classList.remove('hold');pttT=setTimeout(()=>{ptt=false;if(!listening&&rec&&rec.running)rec.stop();idleState()},1800)};
+pb.onpointerup=pb.onpointerleave=pb.onpointercancel=pend;
+function heard(t){
+  const w=(data.settings.wake||'jarvis').toLowerCase(),i=t.toLowerCase().indexOf(w);
+  if(ptt)return run(t);
+  if(i>=0){const c=t.slice(i+w.length).replace(/^[\s,.:!-]+/,'');if(c)return run(c);
+    armed=true;setState('armed','YES?','Awaiting command');say('Yes?');clearTimeout(armT);armT=setTimeout(()=>{armed=false;idleState()},9000);return}
+  if(armed){armed=false;clearTimeout(armT);run(t)}
+}
+
+/* ---------- Commands ---------- */
+function run(text){
+  text=text.trim().replace(/[.!?]+$/,'');if(!text)return;
+  data.conversations.push({t:Date.now(),role:'user',text});
+  let m,L,n;
+  const note=i=>data.notes[i-1],task=i=>sorted()[i-1];
+  if(m=text.match(/^(?:add|save|take|create|make)\s+(?:a\s+)?note\s*(?:that|to|:|,)?\s*(.+)/i)){addNote(m[1]);return say('I have saved your note.')}
+  if(m=text.match(/^(?:add|create|new)\s+(?:a\s+)?(?:(high|medium|low)(?:\s+priority)?\s+)?task\s*(?:to|:|,)?\s*(.+)/i)){addTask(m[2],(m[1]||'medium').toLowerCase());return say(`Task added${m[1]?' with '+m[1].toLowerCase()+' priority':''}.`)}
+  if(m=text.match(/^search\s+(?:my\s+)?notes?\s*(?:for)?\s*(.+)/i)){go('notes');$('#nq').value=m[1];renderNotes();n=data.notes.filter(x=>x.text.toLowerCase().includes(m[1].toLowerCase()));return say(n.length?`I found ${n.length} matching note${n.length>1?'s':''}. ${n[0].text}`:'No notes match that search.')}
+  if(/^(?:show|list|read|open)\s+(?:my\s+|all\s+)?notes?$/i.test(text)){go('notes');$('#nq').value='';renderNotes();return say(data.notes.length?`You have ${data.notes.length} note${data.notes.length>1?'s':''}. Latest: ${data.notes[0].text}`:'You have no notes.')}
+  if(/^(?:show|list|read|open)\s+(?:my\s+|all\s+)?tasks?$/i.test(text)){go('tasks');L=sorted().filter(t=>!t.done);return say(L.length?`You have ${L.length} open task${L.length>1?'s':''}. Top priority: ${L[0].text}`:'No open tasks. Well done.')}
+  if(m=text.match(/^(?:delete|remove)\s+note\s+(?:number\s+)?(\d+)/i)){const x=note(+m[1]);if(!x)return say('I cannot find that note.');deleteMemory('notes',x.id);return say('Note deleted.')}
+  if(m=text.match(/^(?:complete|finish|finished|done with|check off)\s+task\s+(?:number\s+)?(\d+)/i)){const x=task(+m[1]);if(!x)return say('I cannot find that task.');editMemory('tasks',x.id,{done:true});return say('Task completed.')}
+  if(m=text.match(/^(?:delete|remove)\s+task\s+(?:number\s+)?(\d+)/i)){const x=task(+m[1]);if(!x)return say('I cannot find that task.');deleteMemory('tasks',x.id);return say('Task deleted.')}
+  if(m=text.match(/^(?:set\s+)?priority\s+(high|medium|low)\s+(?:for\s+|on\s+)?task\s+(?:number\s+)?(\d+)/i)){const x=task(+m[2]);if(!x)return say('I cannot find that task.');editMemory('tasks',x.id,{priority:m[1].toLowerCase()});return say(`Priority set to ${m[1].toLowerCase()}.`)}
+  if(/^(?:go to|open)\s+(home|notes|tasks|voice|memory|settings)/i.test(text)){m=text.match(/(home|notes|tasks|voice|memory|settings)/i);go(m[1].toLowerCase());return say('Opening '+m[1].toLowerCase()+'.')}
+  if(/^(?:hello|hi|hey|status)/i.test(text))return say(`All systems online. ${data.notes.length} notes, ${data.tasks.filter(t=>!t.done).length} open tasks. Drive is ${token?'connected':'offline'}.`);
+  say("I did not recognise that command. Try add note, add task, show notes, or complete task.");
+}
+$('#cmdf').onsubmit=e=>{e.preventDefault();const v=$('#cmd').value.replace(/^\s*jarvis[\s,:]*/i,'');$('#cmd').value='';run(v)};
+
+/* ---------- Settings ---------- */
+function applySettings(){const s=data.settings;$('#wake').value=s.wake||'jarvis';$('#rate').value=s.rate||1;$('#auto').checked=!!s.auto;$('#vsel').value=s.voice||''}
+function fillVoices(){const v=synth?synth.getVoices():[];$('#vsel').innerHTML='<option value="">System default</option>'+v.map(x=>`<option>${esc(x.name)}</option>`).join('');$('#vsel').value=data.settings.voice||''}
+if(synth)synth.onvoiceschanged=fillVoices;
+$('#vsave').onclick=()=>{Object.assign(data.settings,{wake:$('#wake').value.trim().toLowerCase()||'jarvis',rate:+$('#rate').value,voice:$('#vsel').value,auto:$('#auto').checked});saveMemory();sync();toast('Settings saved')};
+$('#vtest').onclick=()=>{data.settings.rate=+$('#rate').value;data.settings.voice=$('#vsel').value;say('Mars Jarvis online. All systems nominal.')};
+
+/* ---------- Boot ---------- */
+renderAll();applySettings();fillVoices();sync();
+let tries=0;(function wait(){if(window.google?.accounts)initAuth();else if(tries++<40)setTimeout(wait,250)})();
+$('#cid').value=localStorage.getItem('mj_cid')||'';
+</script>
+</body>
+</html>
